@@ -1,0 +1,38 @@
+\begin{table}
+\label{tab:tableD_door_vs_strongsort}
+\begin{tabular}{llrrrrr}
+\toprule
+ &  & pooled_delta & delta & ci_low & ci_high & signifikan \\
+detektor & metrik &  &  &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{yolo26n} & HOTA & 0.0 & -0.1 & -1.5 & 1.1 & False \\
+ & IDF1 & -0.2 & -0.2 & -2.6 & 1.5 & False \\
+ & AssA & -0.2 & -0.3 & -3.0 & 1.8 & False \\
+\cline{1-7}
+\multirow[t]{3}{*}{yolo26s} & HOTA & 0.9 & 1.2 & 0.5 & 2.0 & True \\
+ & IDF1 & 1.2 & 1.8 & 0.8 & 3.3 & True \\
+ & AssA & 1.8 & 2.1 & 0.6 & 3.8 & True \\
+\cline{1-7}
+\multirow[t]{3}{*}{yolo26m} & HOTA & 1.0 & 0.7 & -0.0 & 1.4 & False \\
+ & IDF1 & 1.1 & 1.3 & 0.2 & 2.4 & True \\
+ & AssA & 1.8 & 1.3 & -0.1 & 2.6 & False \\
+\cline{1-7}
+\multirow[t]{3}{*}{yolo26x} & HOTA & 0.7 & 0.4 & -0.3 & 0.9 & False \\
+ & IDF1 & 1.5 & 1.3 & 0.0 & 2.4 & True \\
+ & AssA & 1.4 & 0.9 & -0.2 & 2.0 & False \\
+\cline{1-7}
+\multirow[t]{3}{*}{yolo11x} & HOTA & 0.7 & 0.7 & -0.3 & 2.2 & False \\
+ & IDF1 & 0.8 & 1.4 & -0.8 & 4.1 & False \\
+ & AssA & 1.5 & 1.5 & -0.7 & 4.4 & False \\
+\cline{1-7}
+\multirow[t]{3}{*}{yolov7} & HOTA & 0.6 & 0.7 & -0.4 & 2.1 & False \\
+ & IDF1 & 0.8 & 1.0 & -1.1 & 3.4 & False \\
+ & AssA & 1.2 & 1.3 & -0.8 & 4.0 & False \\
+\cline{1-7}
+\multirow[t]{3}{*}{yolov7-e6e} & HOTA & -0.1 & -0.3 & -1.1 & 0.2 & False \\
+ & IDF1 & -0.4 & -0.8 & -2.2 & 0.1 & False \\
+ & AssA & -0.5 & -0.8 & -2.4 & 0.3 & False \\
+\cline{1-7}
+\bottomrule
+\end{tabular}
+\end{table}

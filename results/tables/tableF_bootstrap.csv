@@ -1,0 +1,10 @@
+pembanding,metrik,delta_DOOR,ci_low,ci_high,signifikan
+F ByteTrack-style,HOTA,4.55,2.38,6.63,True
+F ByteTrack-style,IDF1,5.13,1.68,8.24,True
+F ByteTrack-style,AssA,7.01,3.35,10.32,True
+F OC-SORT (official),HOTA,5.32,3.0,7.4,True
+F OC-SORT (official),IDF1,6.04,2.34,8.96,True
+F OC-SORT (official),AssA,6.65,1.91,10.66,True
+F StrongSORT-like (A8),HOTA,0.36,-0.31,0.92,False
+F StrongSORT-like (A8),IDF1,1.26,0.02,2.41,True
+F StrongSORT-like (A8),AssA,0.88,-0.24,1.98,False

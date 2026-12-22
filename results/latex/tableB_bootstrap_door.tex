@@ -1,0 +1,26 @@
+\begin{table}
+\caption{Paired bootstrap (per sequence) of DOOR-Track gains.}
+\label{tab:tableB_bootstrap_door}
+\begin{tabular}{llrrrr}
+\toprule
+ &  & delta_DOOR & ci_low & ci_high & signifikan \\
+pembanding & metrik &  &  &  &  \\
+\midrule
+\multirow[t]{4}{*}{w/o DOOR (M9+M10)} & HOTA & 0.4 & -0.3 & 0.9 & False \\
+ & IDF1 & 1.3 & 0.0 & 2.4 & True \\
+ & AssA & 0.9 & -0.2 & 2.0 & False \\
+ & IDSW & 0.9 & -2.4 & 4.3 & False \\
+\cline{1-6}
+\multirow[t]{4}{*}{w/o M9 OAN (usulan)} & HOTA & 0.5 & -0.3 & 1.2 & False \\
+ & IDF1 & 1.5 & 0.1 & 3.0 & True \\
+ & AssA & 1.0 & -0.4 & 2.5 & False \\
+ & IDSW & -0.1 & -2.4 & 2.6 & False \\
+\cline{1-6}
+\multirow[t]{4}{*}{w/o M10 OAL (usulan)} & HOTA & 0.2 & -0.1 & 0.5 & False \\
+ & IDF1 & 0.3 & -0.2 & 0.8 & False \\
+ & AssA & 0.5 & 0.0 & 1.0 & True \\
+ & IDSW & 0.0 & -0.9 & 1.1 & False \\
+\cline{1-6}
+\bottomrule
+\end{tabular}
+\end{table}

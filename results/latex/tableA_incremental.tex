@@ -1,0 +1,22 @@
+\begin{table}
+\caption{Incremental ablation from SORT to DOOR-Track on MOT17 half-val (yolo26x).}
+\label{tab:tableA_incremental}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & ΔHOTA & HOTA & DetA & AssA & MOTA & IDF1 & IDSW & Frag & fps_tracker & fps_e2e \\
+tracker &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+A0 SORT & NaN & 46.1 & 39.7 & 54.1 & 41.4 & 53.0 & 222 & 848 & 930.9 & 16.5 \\
+A1 +ReID & 0.2 & 46.3 & 40.0 & 54.2 & 41.8 & 53.8 & 166 & 887 & 232.3 & 9.7 \\
+A2 DeepSORT (+cascade) & 0.5 & 46.8 & 40.0 & 55.4 & 41.8 & 54.3 & 160 & 881 & 243.4 & 9.7 \\
+A3 +EMA & 0.5 & 47.3 & 39.9 & 56.5 & 41.8 & 55.5 & 169 & 888 & 432.9 & 10.0 \\
+A4 +NSA & 0.9 & 48.2 & 40.5 & 57.6 & 42.4 & 56.2 & 178 & 904 & 446.0 & 10.0 \\
+A5 +CMC & 0.1 & 48.3 & 40.6 & 57.8 & 42.4 & 56.2 & 175 & 908 & 354.9 & 9.9 \\
+A6 -cascade & 0.3 & 48.5 & 40.7 & 58.4 & 42.4 & 56.6 & 165 & 913 & 345.8 & 9.9 \\
+A7 +low-score assoc & 2.9 & 51.5 & 43.6 & 61.2 & 44.6 & 59.6 & 169 & 467 & 325.6 & 9.9 \\
+A8 +GSI & 0.7 & 52.1 & 44.5 & 61.7 & 44.6 & 60.0 & 119 & 248 & 225.8 & 9.7 \\
+A9 +OAN & 0.3 & 52.5 & 44.5 & 62.4 & 44.9 & 61.0 & 125 & 241 & 233.1 & 9.7 \\
+A10 DOOR-Track (+OAL) & 0.3 & 52.8 & 44.5 & 63.1 & 44.6 & 61.5 & 125 & 245 & 223.0 & 9.7 \\
+\bottomrule
+\end{tabular}
+\end{table}

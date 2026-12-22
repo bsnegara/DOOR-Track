@@ -1,0 +1,22 @@
+# Core (tracker + evaluation)
+numpy
+scipy
+pandas
+opencv-python
+filterpy
+lap
+matplotlib
+seaborn
+tqdm
+scikit-learn
+# Detection and Re-ID (GPU recommended)
+torch
+torchvision
+ultralytics
+gdown
+requests
+# Cloned by the notebook at run time:
+#   TrackEval        https://github.com/JonathonLuiten/TrackEval
+#   yolov7           https://github.com/WongKinYiu/yolov7
+#   deep-person-reid https://github.com/KaiyangZhou/deep-person-reid (OSNet architecture only)
+#   OC_SORT          https://github.com/noahcao/OC_SORT (external baseline)

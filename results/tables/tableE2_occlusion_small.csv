@@ -1,0 +1,6 @@
+tracker,recall vis berat (<0.4),recall vis sebagian (0.4-0.8),recall vis bebas (>0.8),recall kecil (<50px),IDSW vis berat (<0.4),IDSW vis sebagian (0.4-0.8),IDSW vis bebas (>0.8),IDSW kecil (<50px)
+DOOR-Track,18.4,51.6,93.5,9.1,125.0,40.0,29.0,3.0
+DeepSORT,11.8,42.2,86.7,7.2,124.0,44.0,19.0,3.0
+SORT,11.4,41.7,86.5,6.1,120.0,77.0,48.0,20.0
+Tanpa DOOR (= StrongSORT-like),17.6,51.6,93.3,9.1,118.0,37.0,25.0,1.0
+w/o M6 low-score,16.7,47.5,90.2,8.7,111.0,42.0,31.0,7.0

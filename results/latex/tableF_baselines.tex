@@ -1,0 +1,19 @@
+\begin{table}
+\caption{Comparison with ByteTrack-style and official OC-SORT on the same detections.}
+\label{tab:tableF_baselines}
+\begin{tabular}{llrrrrrrrrr}
+\toprule
+ & split & HOTA & DetA & AssA & MOTA & IDF1 & IDSW & Frag & fps_tracker & fps_e2e \\
+tracker &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+F ByteTrack-style & mot17-second & 49.6 & 43.0 & 58.0 & 44.1 & 57.3 & 226 & 510 & 738.3 & 16.4 \\
+F OC-SORT (official) & mot17-second & 46.5 & 39.0 & 55.7 & 40.9 & 54.1 & 175 & 621 & 346.3 & 16.0 \\
+F StrongSORT-like (A8) & mot17-second & 52.1 & 44.5 & 61.7 & 44.6 & 60.0 & 119 & 248 & 244.7 & 9.8 \\
+F DOOR-Track & mot17-second & 52.8 & 44.5 & 63.1 & 44.6 & 61.5 & 125 & 245 & 226.7 & 9.7 \\
+F20 ByteTrack-style & mot20 & 26.6 & 18.2 & 39.1 & 22.1 & 33.6 & 613 & 5061 & 313.5 & 15.0 \\
+F20 OC-SORT (official) & mot20 & 15.1 & 7.7 & 30.1 & 9.2 & 14.6 & 645 & 4526 & 257.1 & 14.7 \\
+F20 StrongSORT-like (A8) & mot20 & 24.4 & 16.1 & 37.1 & 19.7 & 29.8 & 511 & 1279 & 102.8 & 6.4 \\
+F20 DOOR-Track & mot20 & 24.4 & 16.2 & 36.9 & 19.8 & 29.8 & 502 & 1287 & 95.4 & 6.4 \\
+\bottomrule
+\end{tabular}
+\end{table}

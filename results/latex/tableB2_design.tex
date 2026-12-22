@@ -1,0 +1,19 @@
+\begin{table}
+\caption{Design ablation: where occlusion reasoning helps (appearance vs motion/track management).}
+\label{tab:tableB2_design}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & ΔHOTA vs DOOR & HOTA & DetA & AssA & MOTA & IDF1 & IDSW & Frag & fps_tracker & fps_e2e \\
+tracker &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+A8 +GSI & -0.7 & 52.1 & 44.5 & 61.7 & 44.6 & 60.0 & 119 & 248 & 225.8 & 9.7 \\
+A10 DOOR-Track (+OAL) & 0.0 & 52.8 & 44.5 & 63.1 & 44.6 & 61.5 & 125 & 245 & 223.0 & 9.7 \\
+DOOR +M8 memory & -0.5 & 52.3 & 44.3 & 62.3 & 43.9 & 60.7 & 159 & 254 & 217.7 & 9.7 \\
+DOOR +M8 memory+weight & -0.3 & 52.5 & 44.2 & 63.0 & 43.8 & 61.2 & 140 & 240 & 222.4 & 9.7 \\
+DOOR +M8 full & -3.5 & 49.2 & 43.7 & 56.1 & 42.3 & 55.5 & 209 & 282 & 228.9 & 9.7 \\
+DOOR occ_src=high & -0.3 & 52.5 & 44.5 & 62.4 & 44.7 & 60.8 & 120 & 245 & 225.4 & 9.7 \\
+DOOR OAL min_hits=10 & 0.0 & 52.8 & 44.5 & 63.1 & 44.6 & 61.5 & 125 & 244 & 224.2 & 9.7 \\
+DOOR OAL min_hits=30 & -0.1 & 52.7 & 44.5 & 63.0 & 44.8 & 61.3 & 129 & 247 & 227.7 & 9.7 \\
+\bottomrule
+\end{tabular}
+\end{table}

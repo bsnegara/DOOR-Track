@@ -1,0 +1,40 @@
+\begin{table}
+\label{tab:tableA_bootstrap}
+\begin{tabular}{llrrrr}
+\toprule
+ & metrik & delta & ci_low & ci_high & signifikan \\
+langkah &  &  &  &  &  \\
+\midrule
+A0 SORT → A1 +ReID & HOTA & 0.8 & -1.4 & 3.6 & False \\
+A0 SORT → A1 +ReID & IDF1 & 2.0 & -3.6 & 7.4 & False \\
+A0 SORT → A1 +ReID & AssA & 1.2 & -3.4 & 6.5 & False \\
+A1 +ReID → A2 DeepSORT (+cascade) & HOTA & 0.4 & 0.0 & 1.0 & True \\
+A1 +ReID → A2 DeepSORT (+cascade) & IDF1 & 0.6 & -0.7 & 1.8 & False \\
+A1 +ReID → A2 DeepSORT (+cascade) & AssA & 0.9 & -0.0 & 2.1 & False \\
+A2 DeepSORT (+cascade) → A3 +EMA & HOTA & 0.7 & -0.5 & 2.0 & False \\
+A2 DeepSORT (+cascade) → A3 +EMA & IDF1 & 1.8 & 0.0 & 3.5 & True \\
+A2 DeepSORT (+cascade) → A3 +EMA & AssA & 1.4 & -0.9 & 4.0 & False \\
+A3 +EMA → A4 +NSA & HOTA & 1.5 & 0.4 & 2.6 & True \\
+A3 +EMA → A4 +NSA & IDF1 & 1.0 & -1.1 & 2.7 & False \\
+A3 +EMA → A4 +NSA & AssA & 2.0 & -0.1 & 4.4 & False \\
+A4 +NSA → A5 +CMC & HOTA & 0.2 & -0.1 & 0.8 & False \\
+A4 +NSA → A5 +CMC & IDF1 & -0.1 & -0.7 & 0.6 & False \\
+A4 +NSA → A5 +CMC & AssA & 0.2 & -0.3 & 0.9 & False \\
+A5 +CMC → A6 -cascade & HOTA & 0.4 & -0.5 & 1.3 & False \\
+A5 +CMC → A6 -cascade & IDF1 & 0.5 & -1.3 & 2.4 & False \\
+A5 +CMC → A6 -cascade & AssA & 0.7 & -1.1 & 2.6 & False \\
+A6 -cascade → A7 +low-score assoc & HOTA & 1.0 & -0.8 & 2.9 & False \\
+A6 -cascade → A7 +low-score assoc & IDF1 & 0.4 & -2.7 & 3.5 & False \\
+A6 -cascade → A7 +low-score assoc & AssA & 0.7 & -1.2 & 2.8 & False \\
+A7 +low-score assoc → A8 +GSI & HOTA & 0.9 & 0.2 & 1.8 & True \\
+A7 +low-score assoc → A8 +GSI & IDF1 & 0.5 & -0.2 & 1.3 & False \\
+A7 +low-score assoc → A8 +GSI & AssA & 0.9 & 0.3 & 1.8 & True \\
+A8 +GSI → A9 +OAN & HOTA & 0.1 & -0.5 & 0.8 & False \\
+A8 +GSI → A9 +OAN & IDF1 & 1.0 & -0.3 & 2.4 & False \\
+A8 +GSI → A9 +OAN & AssA & 0.4 & -0.6 & 1.5 & False \\
+A9 +OAN → A10 DOOR-Track (+OAL) & HOTA & 0.2 & -0.1 & 0.5 & False \\
+A9 +OAN → A10 DOOR-Track (+OAL) & IDF1 & 0.3 & -0.2 & 0.8 & False \\
+A9 +OAN → A10 DOOR-Track (+OAL) & AssA & 0.5 & 0.0 & 1.0 & True \\
+\bottomrule
+\end{tabular}
+\end{table}
