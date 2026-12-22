@@ -77,6 +77,10 @@ and reuse. Final configuration: `occ_src='all'`, `γn=2`, `τocc=0.3`, `β=3`, `
 TrackEval, YOLOv7, Ultralytics YOLO, OSNet (deep-person-reid) and OC-SORT are used under their own
 licences and are downloaded at run time; they are not redistributed here.
 
+## License
+
+Code in this repository is released under the MIT License (see `LICENSE`). Result tables, figures and videos may be reused with citation of the paper.
+
 ## Citation
 
 Paper under review. Authors: Benny Sukma Negara and Ferda Ernawan.
