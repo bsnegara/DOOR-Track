@@ -24,21 +24,33 @@ external baselines.
 |---|---:|---:|---:|---:|---:|
 | SORT | 46.11 | 54.14 | 53.02 | 222 | 16.5 |
 | DeepSORT | 46.80 | 55.35 | 54.33 | 160 | 9.7 |
-| ByteTrack-style | 49.63 | 58.05 | 57.34 | 226 | 16.4 |
+| ByteTrack-style | 49.59 | 58.39 | 57.04 | 209 | 16.4 |
 | OC-SORT (official code) | 46.46 | 55.68 | 54.09 | 175 | 16.0 |
-| StrongSORT-like (A8) | 52.14 | 61.71 | 59.96 | 119 | 9.8 |
-| **DOOR-Track** | **52.79** | **63.13** | **61.45** | 125 | 9.7 |
+| StrongSORT-like (A8) | 52.10 | 61.65 | 60.07 | 121 | 3.9 |
+| **DOOR-Track** | **52.73** | **62.96** | **61.28** | 124 | 3.9 |
 
-- DOOR-Track vs StrongSORT-like (paired bootstrap over sequences, 95% CI): IDF1 +1.26 [0.02, 2.41]
-  (significant), HOTA +0.36 [−0.31, 0.92] (not significant).
-- Better than StrongSORT-like on 5 of 7 detectors (YOLO26n/s/m/x, YOLO11x, YOLOv7, YOLOv7-E6E).
-- MOT20 (dense crowds, no re-tuning): DOOR-Track 24.40 HOTA ≈ StrongSORT-like 24.39; ByteTrack-style
-  is best here (26.65).
-- Putting the same occlusion cue into appearance matching (M8) hurts (down to −3.55 HOTA).
+- DOOR-Track vs StrongSORT-like, per sequence (7 sequences): HOTA +0.38, 95% t interval [−0.15, 0.91],
+  p = 0.13; IDF1 +0.89 [−0.14, 1.92], p = 0.08. Positive in 5/7 (HOTA) and 6/7 (IDF1) sequences, **not
+  statistically significant**.
+- DOOR-Track vs ByteTrack-style and OC-SORT: significant (HOTA p = 0.008 and 0.005, Wilcoxon p = 0.016).
+- Better than StrongSORT-like on 5 of 7 detectors; ties on MOT20 (24.32 vs 24.36 HOTA).
+- ECC camera motion compensation costs about 158 ms per frame (CPU) and dominates end-to-end time; without it
+  DOOR-Track runs at 9.8 FPS with 52.49 HOTA.
+- Putting the same occlusion cue into appearance matching (M8) hurts (down to −3.46 HOTA).
 
 Absolute numbers are lower than leaderboard results because no detector is fine-tuned on MOT data.
-ByteTrack-style is a re-implementation inside the modular tracker (SORT + low-score association);
-OC-SORT uses the authors' official code with default MOT17 parameters.
+ByteTrack-style is a re-implementation inside the modular tracker (SORT + ByteTrack two-stage association,
+high-score detections first); OC-SORT uses the authors' official code with default MOT17 parameters.
+`results/per_sequence_results.csv` contains every TrackEval result per sequence, so all statistics can be
+recomputed.
+
+### Changelog
+
+- **Dec 2026, run 7:** fixed the order of the low-score association stage (M6). Earlier versions matched
+  low-score detections before the last high-score IoU stage; now high-score detections are always associated
+  first and low-score detections only with still-unmatched active tracks, as in ByteTrack. Added paired t and
+  Wilcoxon tests, per-sequence result export and ECC timing in end-to-end FPS. All results in this repository
+  come from the corrected code.
 
 ## Repository layout
 
@@ -54,6 +66,7 @@ results/
   figures/  ablation and speed-accuracy plots
   videos/   MOT17-11 tracking examples (A0 SORT, A2 DeepSORT, A10 DOOR-Track)
   setup.json  detector, Re-ID model and tracker defaults of the final run
+  per_sequence_results.csv  TrackEval metrics per sequence for every configuration
 ```
 
 Experiment groups: **A** incremental ablation, **B** leave-one-out and design variants,

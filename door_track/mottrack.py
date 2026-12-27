@@ -374,17 +374,19 @@ class ModularTracker:
             iou_pool = confirmed + tentative
             lost = []
 
-        # Tahap 2 (M6): track terkonfirmasi yang belum cocok vs deteksi low-score (ByteTrack)
-        if cfg.byte and low:
-            cand = [t for t in iou_pool if t.state == Track.CONFIRMED]
-            m, um, _ = self._match(cand, low, lambda T, D: self._iou_cost(T, boxes[D]), cfg.byte_iou_dist)
-            matches += [(t, d) for t, d in m]
-            matched_low = {id(t) for t, _ in m}
-            iou_pool = [t for t in iou_pool if id(t) not in matched_low]
-
-        # Tahap 3: IoU untuk sisa
+        # Tahap 2: IoU antara deteksi high-score yang tersisa dan track kandidat
         m, um, remaining = self._match(iou_pool, remaining, lambda T, D: self._iou_cost(T, boxes[D]), cfg.max_iou_dist)
         matches += m
+
+        # Tahap 3 (M6): track terkonfirmasi yang masih belum cocok vs deteksi low-score.
+        # Sesuai ByteTrack: deteksi high-score selalu diasosiasikan lebih dulu, low-score hanya
+        # dipakai untuk track yang tidak mendapat deteksi high-score.
+        if cfg.byte and low:
+            cand = [t for t in um if t.state == Track.CONFIRMED and t.tsu == 1]   # hanya track aktif, bukan lost
+            m_low, _, _ = self._match(cand, low, lambda T, D: self._iou_cost(T, boxes[D]), cfg.byte_iou_dist)
+            matches += m_low
+            matched_low = {id(t) for t, _ in m_low}
+            um = [t for t in um if id(t) not in matched_low]
         unmatched_tracks = um + lost
 
         for t, d in matches:
@@ -651,6 +653,27 @@ def drop_detections(det_by_frame, feat_by_frame, rate, seed):
         if feat_by_frame is not None and k in feat_by_frame:
             f2[k] = feat_by_frame[k][keep]
     return d2, f2
+
+
+def paired_tests(a, b):
+    """Uji berpasangan per sekuens untuk selisih (b - a): interval t 95% dan Wilcoxon signed-rank.
+    Dengan sedikit sekuens, interval bootstrap persentil cenderung terlalu sempit; laporkan keduanya."""
+    from scipy import stats
+    d = np.asarray(b, float) - np.asarray(a, float)
+    n = len(d)
+    out = dict(t_low=np.nan, t_high=np.nan, t_p=np.nan, wilcoxon_p=np.nan, n_seq=n)
+    if n < 2:
+        return out
+    se = d.std(ddof=1) / np.sqrt(n)
+    if se > 0:
+        h = stats.t.ppf(0.975, n - 1) * se
+        out.update(t_low=d.mean() - h, t_high=d.mean() + h, t_p=float(stats.ttest_1samp(d, 0.0).pvalue))
+    if np.any(d != 0):
+        try:
+            out['wilcoxon_p'] = float(stats.wilcoxon(d).pvalue)
+        except ValueError:
+            pass
+    return out
 
 
 def paired_bootstrap(a, b, n=1000, seed=0):
