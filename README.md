@@ -1,6 +1,6 @@
 # DOOR-Track
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25521721.svg)](https://doi.org/10.5281/zenodo.25521721)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25675356.svg)](https://doi.org/10.5281/zenodo.25675356)
 
 **Training-Free Depth-Ordered Occlusion Reasoning for Robust Multi-Person Tracking with YOLO26**
 
@@ -100,4 +100,4 @@ Code in this repository is released under the MIT License (see `LICENSE`). Resul
 
 Paper under review. Authors: Benny Sukma Negara and Ferda Ernawan.
 
-Software archive: Negara, B. S., & Ernawan, F. (2026). *DOOR-Track* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25521721 (see also `CITATION.cff`).
+Software archive: Negara, B. S., & Ernawan, F. (2026). *DOOR-Track* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25675356 (see also `CITATION.cff`).
