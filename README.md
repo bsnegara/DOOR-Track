@@ -15,7 +15,7 @@ edge is lower in the image is assumed to be in front):
   predicted box is occluded (`o > τocc`) by someone in front.
 
 The repository also contains a controlled ablation of ten tracker modules (SORT → DeepSORT →
-StrongSORT-like → DOOR-Track) with paired bootstrap confidence intervals, stress tests and
+StrongSORT-like → DOOR-Track) with per-sequence paired t and Wilcoxon tests, stress tests and
 external baselines.
 
 ## Main results (MOT17 half-split validation, YOLO26x COCO-pretrained, TrackEval)
@@ -56,7 +56,7 @@ recomputed.
 
 ```
 door_track/
-  mottrack.py        modular tracker (M1-M10), DOOR components, GSI, TrackEval wrapper, bootstrap
+  mottrack.py        modular tracker (M1-M10), DOOR components, GSI, TrackEval wrapper, paired tests
   extbaselines.py    adapter for the official OC-SORT implementation
 notebooks/
   door_track_kaggle.ipynb   end-to-end experiment notebook (Kaggle, GPU T4)
